@@ -1,0 +1,2 @@
+## Windows Hadoop notes
+Set HADOOP_HOME=C:\\hadoop and PATH=%HADOOP_HOME%\\bin after extracting Hadoop. Hadoop on Windows may require matching community winutils.exe/hadoop.dll in its bin folder; Apache does not provide official Windows native binaries. Configure core-site.xml and hdfs-site.xml for pseudo-distributed mode using Apache documentation, then test `hadoop version`. Sqoop 1.x is retired and Windows configuration can be fragile. The Flask ML app can be run without the Hadoop/Sqoop portion while configuring this pipeline.

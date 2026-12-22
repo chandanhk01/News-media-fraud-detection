@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>News Media Fraud Detection</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* GLOBAL RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: #172554;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e4efff, #f5f8ff, #dff7ff);
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: relative;
+            width: 100%;
+            min-height: 90px;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.97);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .brand {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 29px;
+            font-weight: 800;
+            color: #172554;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            position: absolute;
+            right: 4%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        nav a {
+            font-size: 18px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #334155;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 65px 5% 35px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(52px, 5.5vw, 78px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 28px;
+            color: #172554;
+            text-align: center;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 850px;
+            margin: 0 auto;
+            color: #64748b;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 5% 60px;
+        }
+
+        /* ANALYSIS CARD */
+        .analysis-card {
+            width: 100%;
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 45px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(37, 99, 235, 0.09);
+        }
+
+        .analysis-card h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .analysis-card p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #64748b;
+        }
+
+        /* LABEL */
+        label {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 25px 0 12px;
+            color: #334155;
+        }
+
+        /* TEXTAREA */
+        textarea {
+            width: 100%;
+            min-height: 260px;
+            padding: 22px;
+            font-family: inherit;
+            font-size: 18px;
+            line-height: 1.7;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            resize: vertical;
+            background: #fbfdff;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        /* BUTTON */
+        .analyze-btn {
+            margin-top: 22px;
+            padding: 17px 32px;
+            font-size: 18px;
+            font-family: inherit;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            background: linear-gradient(135deg, #172554, #2563eb);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+        }
+
+        /* PREDICTION RESULT */
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 16px;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .result h3 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .real-result {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .fake-result {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .error-result {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+        }
+
+        .confidence {
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            display: none;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1200px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px 3%;
+            }
+
+            .brand {
+                position: static;
+                transform: none;
+                font-size: 27px;
+                text-align: center;
+            }
+
+            .nav-links {
+                position: static;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 18px 5%;
+                gap: 12px;
+            }
+
+            .brand {
+                font-size: 22px;
+                white-space: normal;
+            }
+
+            .nav-links {
+                gap: 5px;
+            }
+
+            nav a {
+                font-size: 15px;
+                padding: 10px;
+            }
+
+            .hero {
+                padding: 40px 5% 20px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+                line-height: 1.25;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .analysis-card {
+                padding: 25px;
+                border-radius: 18px;
+            }
+
+            .analysis-card h2 {
+                font-size: 24px;
+            }
+
+            .analysis-card p {
+                font-size: 15px;
+            }
+
+            label {
+                font-size: 16px;
+            }
+
+            textarea {
+                min-height: 200px;
+                font-size: 16px;
+                padding: 15px;
+            }
+
+            .analyze-btn {
+                width: 100%;
+                font-size: 16px;
+            }
+
+            .result {
+                font-size: 16px;
+                padding: 20px;
+            }
+
+            .result h3 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="brand">
+            News Media Fraud Detection
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/history">Prediction History</a>
+            <a href="/metrics">Evaluation Metrics</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>
+            Discover the Truth<br>
+            Behind the <span>News</span>
+        </h1>
+
+        <p>
+            Analyze news articles using machine learning and identify
+            potentially misleading information. Our intelligent system
+            helps distinguish between real and fake news.
+        </p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <div class="analysis-card">
+
+            <h2>News Analysis</h2>
+
+            <p>
+                Enter the news article content below to analyze its
+                authenticity using our trained machine learning model.
+            </p>
+
+            <form method="POST" action="/">
+
+                <label for="news_text">
+                    Enter News Article
+                </label>
+
+                <textarea
+                    id="news_text"
+                    name="text"
+                    placeholder="Paste the complete news article here..."
+                    required
+                >{{ text if text else '' }}</textarea>
+
+                <button type="submit" class="analyze-btn">
+                    Analyze News
+                </button>
+
+            </form>
+
+            <!-- ERROR RESULT -->
+            {% if error %}
+
+            <div class="result error-result">
+                <h3>Analysis Error</h3>
+                <p>{{ error }}</p>
+            </div>
+
+            {% endif %}
+
+            <!-- PREDICTION RESULT -->
+            {% if prediction %}
+
+                {% if prediction|upper == 'REAL' %}
+
+                <div class="result real-result">
+                    <h3>Real News Detected</h3>
+
+                    <p>
+                        The machine learning model classified this
+                        article as REAL news.
+                    </p>
+
+                    <div class="confidence">
+                        Confidence: {{ "%.2f"|format(confidence) }}%
+                    </div>
+                </div>
+
+                {% else %}
+
+                <div class="result fake-result">
+                    <h3>Fake News Detected</h3>
+
+                    <p>
+                        The machine learning model classified this
+                        article as FAKE news.
+                    </p>
+
+                    <div class="confidence">
+                        Confidence: {{ "%.2f"|format(confidence) }}%
+                    </div>
+                </div>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- EMPTY FOOTER -->
+    <footer></footer>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+Hadoop MapReduce Label Count Results
+Fake News (0): 34341
+Real News (1): 31357
+Total Records: 65698

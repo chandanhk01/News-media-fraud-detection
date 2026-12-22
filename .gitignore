@@ -1,0 +1,12 @@
+venv/
+.venv/
+.venv-linux/
+__pycache__/
+*.pyc
+.env
+
+data/raw/*
+data/processed/*
+data/predictions.db
+
+reports/metrics.json

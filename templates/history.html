@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History | News Media Fraud Detection</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* GLOBAL RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e4efff, #f5f8ff, #dff7ff);
+            color: #172554;
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION - MATCHING HOME PAGE */
+        nav {
+            position: relative;
+            width: 100%;
+            min-height: 90px;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.97);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .brand {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 29px;
+            font-weight: 800;
+            color: #172554;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            position: absolute;
+            right: 4%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        nav a {
+            font-size: 18px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #334155;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 55px 5% 60px;
+        }
+
+        /* PAGE HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: clamp(48px, 5vw, 68px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 22px;
+            color: #172554;
+        }
+
+        .header h1 span {
+            color: #2563eb;
+        }
+
+        .header p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        /* TABLE CARD */
+        .table-card {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 15px 45px rgba(37, 99, 235, 0.09);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 20px;
+            text-align: left;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* PREDICTION LABELS */
+        .label {
+            display: inline-block;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .real {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .fake {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* CONFIDENCE */
+        .confidence {
+            font-weight: 800;
+            color: #2563eb;
+            font-size: 16px;
+        }
+
+        /* EMPTY HISTORY */
+        .empty {
+            text-align: center;
+            padding: 60px 25px;
+            color: #64748b;
+            font-size: 18px;
+        }
+
+        .empty h3 {
+            font-size: 24px;
+            color: #334155;
+            margin-bottom: 15px;
+        }
+
+        .empty p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 28px;
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+        }
+
+        /* FOOTER */
+        footer {
+            display: none;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1200px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px 3%;
+            }
+
+            .brand {
+                position: static;
+                transform: none;
+                font-size: 27px;
+                text-align: center;
+            }
+
+            .nav-links {
+                position: static;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 18px 5%;
+                gap: 12px;
+            }
+
+            .brand {
+                font-size: 22px;
+                white-space: normal;
+            }
+
+            .nav-links {
+                gap: 5px;
+            }
+
+            nav a {
+                font-size: 15px;
+                padding: 10px;
+            }
+
+            .container {
+                padding: 40px 5%;
+            }
+
+            .header h1 {
+                font-size: 38px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .table-card {
+                padding: 20px;
+                border-radius: 18px;
+            }
+
+            th {
+                font-size: 15px;
+                padding: 15px;
+            }
+
+            td {
+                font-size: 14px;
+                padding: 15px;
+            }
+
+            .empty h3 {
+                font-size: 20px;
+            }
+
+            .back-btn {
+                width: 100%;
+                text-align: center;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="brand">
+            News Media Fraud Detection
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/history">Prediction History</a>
+            <a href="/metrics">Evaluation Metrics</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+        <div class="header">
+            <h1>
+                Prediction <span>History</span>
+            </h1>
+
+            <p>
+                Review previously analyzed news articles and their classification results.
+            </p>
+        </div>
+
+        <!-- HISTORY TABLE -->
+        <div class="table-card">
+
+            {% if history %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>News Content</th>
+                        <th>Prediction</th>
+                        <th>Confidence</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in history %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+
+                        <td>
+                            {{ item.text[:180] }}
+                            {% if item.text|length > 180 %}...{% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.label|upper == 'REAL' %}
+                                <span class="label real">REAL NEWS</span>
+                            {% else %}
+                                <span class="label fake">FAKE NEWS</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="confidence">
+                            {{ "%.2f"|format(item.confidence) }}%
+                        </td>
+
+                        <td>{{ item.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+                <h3>No prediction history available yet.</h3>
+                <p>
+                    Analyze a news article on the homepage to see it here.
+                </p>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- BACK BUTTON -->
+        <div style="text-align: center;">
+            <a href="/" class="back-btn">
+                Analyze New Article
+            </a>
+        </div>
+
+    </div>
+
+    <footer></footer>
+
+</body>
+</html>
